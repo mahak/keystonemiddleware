@@ -47,7 +47,7 @@ def create_notifier(conf, log):
 
         notifier = oslo_messaging.Notifier(
             transport,
-            os.path.basename(sys.argv[0]),
+            conf.get("publisher") or os.path.basename(sys.argv[0]),
             driver=conf.get("driver"),
             topics=conf.get("topics"),
         )

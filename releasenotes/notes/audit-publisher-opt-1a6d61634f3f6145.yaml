@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Added configuration option ``publisher`` to
+    ``[audit_middleware_notifications]`` section.
+    This allows to set the publisher of the notifications to something else
+    than the current process name used by default, and thus distinguish e.g.
+    different services running under WSGI.
