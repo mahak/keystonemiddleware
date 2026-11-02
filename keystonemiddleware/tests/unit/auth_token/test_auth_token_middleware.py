@@ -573,7 +573,7 @@ class CommonAuthTokenMiddlewareTest:
         req.headers["X-Auth-Token"] = token
         req.environ.update(extra_environ)
 
-        now = datetime.datetime.now(datetime.timezone.utc)
+        now = datetime.datetime.now(datetime.UTC)
         time_fixture = self.useFixture(TimeFixture(now))
         req.get_response(self.middleware)
         self.assertIsNotNone(self._get_cached_token(token))
@@ -1293,7 +1293,7 @@ class v3AuthTokenMiddlewareTest(
         data = "this_data"
         self.set_middleware()
         self.middleware._token_cache.initialize({})
-        now = datetime.datetime.now(datetime.timezone.utc)
+        now = datetime.datetime.now(datetime.UTC)
         delta = datetime.timedelta(hours=1)
         expires = strtime(at=(now + delta))
         self.middleware._token_cache.set(token, (data, expires))
