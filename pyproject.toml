@@ -39,6 +39,12 @@ audit_notifications = [
 memcache_encryption = [
     "cryptography>=2.7" # BSD/Apache-2.0
 ]
+bmemcached = [
+    "python-binary-memcached>=0.29.0" # MIT
+]
+memcached = [
+    "python-memcached>=1.59" # PSF
+]
 
 [project.entry-points."oslo.config.opts"]
 "keystonemiddleware.auth_token" = "keystonemiddleware.auth_token._opts:list_opts"
