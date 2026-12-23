@@ -71,6 +71,11 @@ _AUDIT_OPTS = [
         "notification. If not specified, we fall back to the same "
         "configuration used for RPC.",
     ),
+    cfg.StrOpt(
+        "publisher",
+        help="How to identity what is publishing the messages. "
+        "If not specified, current executable name will be used.",
+    ),
 ]
 CONF = cfg.CONF
 CONF.register_opts(_AUDIT_OPTS, group=AUDIT_MIDDLEWARE_GROUP)

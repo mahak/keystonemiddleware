@@ -100,3 +100,15 @@ class AuditNotifierConfigTest(base.BaseAuditMiddlewareTest):
         self.assertIsInstance(
             audit_middleware._notifier, audit._notifier._LogNotifier
         )
+
+    @mock.patch("oslo_messaging.Notifier")
+    def test_conf_publisher_set(self, m):
+        self.cfg.config(
+            driver="messaging",
+            publisher="parrot",
+            group="audit_middleware_notifications",
+        )
+        self.create_simple_middleware()
+        self.assertTrue(m.called)
+        # make sure second arg of the call is same as provided publisher
+        self.assertEqual("parrot", m.call_args_list[0][0][1])
